@@ -1,0 +1,15 @@
+.page {
+  padding: 32px 4%;
+  max-width: 1680px;
+  margin: auto;
+}
+.narrow {
+  max-width: 860px;
+}
+.about {
+  padding: 6%;
+}
+.about h2 {
+  font-weight: 800;
+  font-size: 24px;
+}

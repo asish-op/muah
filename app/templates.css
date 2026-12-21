@@ -1,0 +1,49 @@
+.editor .editTabs button { flex-basis: 21%; padding-inline: 4px; }
+.stage.cropping { position: relative; padding-bottom: 42px; }
+.cropping .artboard>canvas:first-child { max-height: max(418px,calc(100svh - 294px)); }
+.cropPlane { position: absolute; inset: 0; cursor: grab; touch-action: none; user-select: none; }
+.cropPlane:active { cursor: grabbing; }
+.cropTip { position: absolute; bottom: 9px; font-size: 12px; line-height: 1.4; color: #5f4352; font-weight: 600; text-align: center; background: #f5d7e5dc; padding: 2px 8px; border-radius: 6px; }
+.layoutPicker { width: 100%; }
+.layoutTitle,.layoutTitle>span,.layoutGrid i { display: flex; align-items: center; }
+.layoutTitle { gap: 9px; margin: 2px 1px 15px; }
+.layoutTitle h2 { letter-spacing: -.045em; font-size: clamp(18px,1.55vw,26px); line-height: 1.25; font-family: inherit; font-weight: 800; }
+.layoutTitle>span { margin-left: auto; border-radius: 20px; border: 1px solid #d28aab; font: 700 11px "Courier New",monospace; color: #87385d; background: #ffe4f2; padding: 4px 10px; text-transform: uppercase; }
+.layoutGrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(114px,1fr)); gap: 13px 10px; }
+.layoutGrid button { position: relative; display: grid; grid-template-rows: 1fr auto; gap: 7px; padding: 9px 6px 7px; border: 1px solid #dac6ce; background: #fffafc; border-radius: 12px; font-size: 12px; font-weight: 750; transition: background .16s,border-color .16s; }
+.layoutGrid button:hover { background: #ffe9f4; border-color: #ac728f; }
+.layoutGrid button[aria-pressed=true] { background: #ffd6ea; border-color: #7d234e; box-shadow: 0 0 0 1px #7d234e,0 3px 0 #b673924d; color: #721b43; }
+.layoutGrid i { border-radius: 50%; width: 21px; height: 21px; background: #7d234e; color: white; justify-content: center; position: absolute; top: 5px; right: 5px; }
+.miniPrint { display: flex; align-items: center; justify-content: center; min-width: 0; height: clamp(130px,18.5svh,200px); }
+.miniPrint canvas { width: auto; height: auto; max-width: 96%; max-height: 100%; box-shadow: 0 2px 6px #48243636,0 0 0 1px #50374427; transition: transform .18s; }
+.layoutGrid button:hover canvas { transform: translateY(-2px); }
+.miniPrint canvas:not([data-ready]) { background: linear-gradient(120deg,#efe6ea,#f8f2f4); width: 52%; height: 85%; }
+@media(min-width:871px) {
+  .choosingLayout .editGrid { grid-template-columns: minmax(0,1fr) minmax(420px,49%); }
+  .choosingLayout .editTabs button { flex-basis: auto; padding-inline: 6px; font-size: clamp(11px,.94vw,14px); }
+  .choosingLayout .toolScroll { padding-top: 9px; }
+}
+@media(max-width:870px) {
+  .stage.cropping { position: sticky; padding: 9px 10px 31px; }
+  .cropping .artboard>canvas:first-child { max-height: max(165px,calc(43svh - 44px)); }
+  .cropTip { font-size: 10.5px; bottom: 6px; }
+  .editor .editTabs button { flex: 1 0 auto; padding-inline: 5px; }
+  .layoutTitle { margin: 0 0 12px; }
+  .layoutGrid { grid-template-columns: repeat(auto-fill,minmax(96px,1fr)); gap: 10px 8px; }
+  .layoutGrid button { font-size: 11px; padding: 7px 4px; gap: 5px; }
+  .miniPrint { height: clamp(108px,16svh,148px); }
+  .choosingLayout .toolScroll { padding: 6px 10px 20px; }
+}
+@media(max-width:350px) { .layoutGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
+.shapeChoice { display:flex; gap:4px; padding:4px; border:1px solid #dfc9d5; border-radius:11px; background:#f6edf2; margin:0 0 14px; }
+.shapeChoice button { flex:1; display:flex; align-items:center; justify-content:center; gap:7px; padding:7px 2px; font-size:12px; border:1px solid transparent; border-radius:8px; font-weight:800; }
+.shapeChoice button[aria-pressed=true] { background:white; box-shadow:0 1px 4px #754b642b; border-color:#daadc4; color:#902453; }
+.shapeChoice button:hover { background:#fffbfd; }
+.shapeChoice i { width:11px; height:14px; border:1.5px solid currentColor; border-radius:2px; }
+.shapeChoice button:nth-child(2) i { width:9px; height:16px; }
+.shapeChoice button:last-child i { width:13px; height:13px; }
+.outfeed.released,.outfeed.released>div { animation:none; clip-path:none; }
+.printed { display:block; width:auto; height:auto; object-fit:contain; }
+.outputNote { text-align:center; color:#753657; }
+@media(max-width:500px){.shapeChoice button{font-size:10.5px;gap:4px}.shapeChoice{margin-bottom:10px}.layoutTitle{margin-bottom:8px}}

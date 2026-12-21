@@ -1,0 +1,252 @@
+/* Locked rooms */
+.friendsLock {
+  position:relative;
+  width:100%;
+  cursor:help;
+  color:#534751;
+  border-color:#938894;
+  background:linear-gradient(#f7f4f7,#e4dfe6);
+}
+.friendsLock svg:last-of-type { margin-left:auto }
+.friendsLock [role=tooltip] {
+  visibility:hidden;
+  opacity:0;
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 7px);
+  z-index:10;
+  white-space:nowrap;
+  border-radius:7px;
+  padding:8px 14px;
+  background:#291f2b;
+  color:white;
+  font-size:13px;
+  transform:translate(-50%,5px);
+  transition:opacity .16s,transform .16s;
+  pointer-events:none;
+}
+.friendsLock [role=tooltip]:after {
+  content:'';
+  position:absolute;
+  top:100%;
+  left:calc(50% - 5px);
+  border:6px solid transparent;
+  border-top-color:#291f2b;
+}
+.friendsLock:hover [role=tooltip],.friendsLock:focus [role=tooltip] {
+  visibility:visible;
+  opacity:1;
+  transform:translate(-50%,0);
+}
+/* On-camera accessories */
+.bar .propsButton {
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 11px;
+  font-size:12px;
+  border:1px solid #6e5260;
+  border-radius:20px;
+  background:linear-gradient(#ffeff7,#ffa0ca);
+  box-shadow:inset 0 1px #fff,0 1px #331c28;
+}
+.cameraWin .bar .propsButton + button {margin-left:4px}
+.propsButton[aria-expanded=true] {background:#29202a;color:#fff}
+.propControls {
+  padding:13px 16px;
+  margin:13px 12px 0;
+  border:1px solid #ad899b;
+  border-radius:10px;
+  background:#fff8fc;
+  display:grid;
+  gap:10px;
+  font-weight:700;
+  font-size:13px;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+}
+.propPicker {min-width:0;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.propSearch,.propHeading,.nudges,.worn,.effectsRow,.propGroups,.linkRow {
+  display:flex;
+  gap:7px;
+  align-items:center;
+}
+.propSearch input {flex:1;padding:9px 12px}
+.propGroups,.effectsRow {overflow-x:auto;scrollbar-width:thin;padding:2px 1px 5px}
+.propGroups button,.effectsRow button,.worn button:not(.link) {
+  flex:none;
+  padding:6px 9px;
+  font-size:12px;
+  border:1px solid #c8afbd;
+  background:white;
+  border-radius:18px;
+  font-weight:800;
+}
+.propGroups button[aria-pressed=true],.effectsRow button[aria-pressed=true],.worn button[aria-pressed=true] {
+  color:#fff;
+  border-color:#211d22;
+  background:#2e212b;
+}
+.propControls .accessoryGrid {
+  display:flex;
+  overflow:auto;
+  gap:8px;
+  padding-bottom:8px;
+  scrollbar-width:thin;
+}
+.stickers.accessoryGrid button {
+  background:linear-gradient(#fff,#ffe5f2);
+  border:1px solid #e0bdce;
+  border-radius:9px;
+  padding:6px;
+  font-size:11px;
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:5px;
+  min-width:0;
+}
+.stickers.accessoryGrid button:hover {border-color:#a22758;background:#ffd6ec}
+.stickers.accessoryGrid img {height:55px;margin:0}
+.propControls .accessoryGrid button {flex:0 0 109px}
+.propControls .accessoryGrid img {height:44px}
+.propControls small {font-size:11px;color:#695762}
+.propSliders {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.propHeading span {color:#963058;font-size:12px}
+.propHeading button,.worn button.link {margin-left:auto}
+.nudges {justify-content:center}
+.nudges button {min-width:43px}
+.worn {flex-wrap:wrap}
+.worn:empty {display:none}
+.worn button img {width:34px;height:24px;object-fit:contain}
+.propDrag {position:absolute;inset:0;touch-action:none;cursor:move}
+.viewfinder .off {z-index:2}
+.viewfinder .guides,.viewfinder .rec,.viewfinder .count {pointer-events:none}
+.effectsRow b {margin-right:5px}
+.propControls .propGroups {scrollbar-width:none}
+/* Live motion */
+.modes button {min-width:max-content}
+.viewfinder .liveRec,.liveBadge,.playLive {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border-radius:18px;
+  padding:6px 11px;
+  background:#251f24d9;
+  font:bold 12px monospace;
+  color:#ffdf70;
+}
+.livePreview,.liveMedia,.liveMedia img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  touch-action:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+.liveMedia {cursor:pointer}
+.livePreview .liveMedia:active {transform:none}
+.liveBadge {position:absolute;top:14px;left:14px;pointer-events:none}
+.livePreview .playLive {position:absolute;top:auto;bottom:14px;left:50%;right:auto;translate:-50% 0;color:white;padding:10px 15px}
+.viewer .livePreview {position:relative;width:90vw;height:83svh}
+.viewer .liveMedia {top:0;left:0}
+.clipOptions {padding:16px 14px 8px;display:grid;justify-items:center;gap:10px}
+.clipOptions .panel {padding:3px 0 8px}
+.clipOptions small {font-size:12px;text-align:center}
+.clipOptions .tabs {width:min(95%,380px)}
+.clipOptions .btn {font-size:14px;padding:9px 16px}
+.clipOptions .line {gap:10px}
+/* Seven-day sharing */
+.shareTrigger {border-color:#9b5776;background:linear-gradient(#fff6fa,#ffc0dd)}
+.linkDialog {
+  margin:auto;
+  position:fixed;
+  inset:0;
+  color:var(--ink);
+  background:#fff7fa;
+  width:min(92vw,400px);
+  max-height:90dvh;
+  text-align:center;
+  padding:0;
+  overflow:auto;
+  z-index:105;
+}
+.linkDialog::backdrop {background:#1a0c19a8;backdrop-filter:blur(5px)}
+.linkDialog .panel {align-items:center;padding:20px 24px 24px;gap:16px}
+.linkDialog h2 {font:italic bold 36px/1 Georgia;letter-spacing:-.05em}
+.linkDialog .shareHeart {width:70px;rotate:-12deg;filter:drop-shadow(0 4px 4px #8b1c5338)}
+.linkDialog input[readonly] {width:100%;font:13px monospace;min-height:40px;padding:9px;background:white}
+.linkDialog p {font-weight:500;font-size:14px;line-height:1.65}
+.linkDialog .btn {padding:10px 17px;font-size:14px}
+.linkDialog .line {gap:10px}
+.linkRow {padding:15px;gap:14px}
+.linkRow div {display:grid;gap:4px}
+.linkRow b {font-size:15px}
+.linkRow .shareTrigger {margin-left:auto}
+.galleryGrid article .line {gap:16px}
+.galleryGrid .shareCompact {display:flex}
+.sharedPage {display:grid;place-items:center;text-align:center}
+.sharedPage .window {width:min(100%,640px)}
+.sharedPage .panel {align-items:center;padding:20px}
+.sharedPage img,.sharedPage video {width:auto;max-width:100%;max-height:56svh;box-shadow:0 4px 18px #49122c2b}
+.page.sharedPage h1 {margin:5px 0;font-size:clamp(32px,5vw,56px)}
+@media(max-width:1150px){
+  .tabs.modes {justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:4px}
+  .modes button {padding:7px 5px;font-size:12px}
+}
+@media(max-width:870px){
+  .tabs.modes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:13px 10px 0;gap:4px}
+  .modes button {min-width:0;padding:7px 3px;font-size:12px}
+  .propControls {margin:12px 7px 0;padding:10px;max-width:calc(100% - 14px)}
+  .propControls .accessoryGrid button {flex-basis:95px}
+  .gallery .tabs {max-width:none}
+  .clipOptions {gap:12px;padding:14px 9px}
+  .cameraWin .bar {padding:9px;font-size:13px;gap:6px}
+  .bar .tag {max-width:28%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .bar .propsButton {gap:4px;font-size:11px;padding:5px 8px}
+  .livePreview .playLive {bottom:10px}
+  .linkRow {flex-wrap:wrap}
+  .linkRow .shareTrigger {margin-left:0}
+  .propSliders {gap:12px}
+  .propSliders .range input {width:100%;min-width:0}
+  .propControls .range {min-width:0}
+  .editor .propGroups {flex-wrap:wrap}
+}
+@media(max-width:365px){
+  .bar .tag {display:none}
+  .modes button {font-size:10px}
+  .propHeading span {display:none}
+}
+
+.clipOptions .panel.line {flex-direction:row}
+.clipOptions .panel.line .smallBtn {min-height:40px}
+.clipOptions .tabs,.clipOptions .panel.line {max-width:100%}
+.propHeading small {text-align:left}
+.propHeading .smallBtn {min-width:80px}
+@media(max-width:870px){
+  .booth:has(.propControls) .filters, .booth:has(.clipOptions) .filters {display:none}
+}
+
+.autoFit,.autoFit>span,.fitTabs,.fitStatus{display:flex;align-items:center}
+.autoFit{gap:8px;justify-content:space-between;flex-wrap:wrap}
+.autoFit>span{gap:5px;font-weight:800;font-size:13px}
+.fitTabs{padding:3px;background:#ebdfe6;border-radius:22px;gap:1px}
+.fitTabs button{font-size:12px;border:1px solid transparent;padding:6px 10px;border-radius:18px;font-weight:800}
+.fitTabs button[aria-pressed=true]{border-color:#4d243d;background:var(--pop);box-shadow:0 1px 1px #160e1640}
+.fitStatus{position:absolute;left:16px;bottom:15px;gap:6px;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:800;background:#201a22cf;color:white;pointer-events:none}
+.fitStatus i{background:#fbc561;width:7px;height:7px;border-radius:50%}
+.fitStatus.found i{background:#72f1ab}
+@media(max-width:480px){.fitTabs button{font-size:11px;padding:5px 8px}.autoFit>span{font-size:12px}}
+
+.liveMedia canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.liveMedia { overflow:hidden; padding:0; border:0; background:transparent; }
+.livePreview[data-playing=true] .liveBadge { color:#18141a; background:#ffe067; }
+.liveTime { position:absolute; left:0; right:0; bottom:0; height:3px; background:#ffe067; transform-origin:left; animation:live-time 3s linear both; pointer-events:none; }
+@keyframes live-time { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+.sharedPage .livePreview { position:relative; width:100%; height:min(53svh,450px); background:#211b22; border-radius:14px; overflow:hidden; }
+.sharedPage .liveMedia img { width:100%; height:100%; max-height:100%; box-shadow:none; }
+.viewer>button[aria-label="Close preview"] { z-index:2; }
+.livePreview .playLive { white-space:nowrap; }
